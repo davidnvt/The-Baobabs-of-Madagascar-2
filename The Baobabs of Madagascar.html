@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Baobabs of Madagascar | IELTS Reading &amp; Vocabulary</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #ffffff;
+        color: #000000;
+        font-size: 15px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #c1c1c1; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+
+    /* ---------- TOP BAR ---------- */
+    .topbar {
+        flex: 0 0 auto;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        background: #ffffff;
+        border-bottom: 1px solid #d0d0d0;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 18px; }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 1px; color: #d4002a; }
+    .candidate { font-size: 14px; color: #333; }
+    .candidate a { color: #0b57d0; font-weight: 700; text-decoration: none; }
+    .candidate a:hover { text-decoration: underline; }
+
+    .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 14px; }
+    .score { font-weight: 700; border: 1px solid #000; padding: 3px 10px; }
+    .btn-reset {
+        font-family: inherit; font-size: 13px;
+        background: #fff; border: 1px solid #767676; padding: 4px 12px; cursor: pointer;
+    }
+    .btn-reset:hover { background: #f0f0f0; }
+
+    /* ---------- PART BAR ---------- */
+    .part-bar {
+        flex: 0 0 auto;
+        background: #f1f2ec;
+        border-bottom: 1px solid #d0d0d0;
+        padding: 10px 20px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .part-bar strong { font-size: 15px; }
+
+    /* ---------- MAIN SPLIT ---------- */
+    .dashboard { flex: 1 1 auto; display: flex; min-height: 0; }
+    .reading-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+    .divider {
+        flex: 0 0 8px;
+        background: #e5e5e5;
+        border-left: 1px solid #d0d0d0;
+        border-right: 1px solid #d0d0d0;
+    }
+    .quiz-panel { width: 50%; overflow-y: auto; padding: 24px 32px 40px; background: #ffffff; }
+
+    .reading-panel h1 { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 20px; }
+    .reading-panel p { font-size: 15px; line-height: 1.7; margin-bottom: 16px; text-align: left; }
+
+    /* ---------- QUESTIONS ---------- */
+    .q-block { margin-bottom: 36px; }
+    .q-block h2 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .q-instr { font-size: 15px; line-height: 1.6; margin-bottom: 14px; }
+    .q-instr p { margin-bottom: 4px; }
+
+    .notes-box {
+        border: 1px solid #000;
+        padding: 18px 22px;
+        line-height: 2.3;
+        font-size: 15px;
+    }
+    .notes-box h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+
+    .gap {
+        display: inline-block;
+        width: 110px;
+        height: 26px;
+        padding: 0 4px;
+        margin: 0 3px;
+        border: 1px solid #767676;
+        border-radius: 0;
+        font-family: inherit;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        background: #fff;
+        color: #000;
+    }
+    .gap::placeholder { color: #000; font-weight: 700; }
+    .gap:focus { outline: 2px solid #0b57d0; outline-offset: 0; border-color: #0b57d0; }
+    .gap:disabled { color: #000; background: #fff; }
+    .gap.correct { border: 2px solid #1e8e3e; background: #e9f6ec; }
+    .gap.wrong { border: 2px solid #d4002a; background: #fdecee; }
+
+    /* ---------- GIẢI THÍCH TIẾNG VIỆT ---------- */
+    .exp {
+        display: none;
+        margin-top: 10px;
+        border: 1px solid #d0d0d0;
+        border-left: 4px solid #767676;
+        background: #fafafa;
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .exp.show { display: block; }
+    .exp.ok { border-left-color: #1e8e3e; }
+    .exp.bad { border-left-color: #d4002a; }
+    .exp .verdict { font-weight: 700; margin-bottom: 6px; }
+    .exp.ok .verdict { color: #1e8e3e; }
+    .exp.bad .verdict { color: #d4002a; }
+    .exp p { margin-bottom: 4px; }
+    .exp .quote {
+        font-style: italic;
+        background: #fff;
+        border: 1px dashed #c8c8c8;
+        padding: 6px 10px;
+        margin: 6px 0;
+    }
+    .exp .tip { color: #6b4e00; background: #fff8e1; padding: 4px 8px; margin-top: 6px; }
+
+    .summary {
+        display: none;
+        border: 2px solid #000;
+        padding: 12px 16px;
+        margin-bottom: 24px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    .summary.show { display: block; }
+
+    /* ---------- BOTTOM NAV ---------- */
+    .navbar {
+        flex: 0 0 auto;
+        height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+        border-top: 1px solid #d0d0d0;
+        background: #ffffff;
+    }
+    .nav-part { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-part > span { font-weight: 700; margin-right: 8px; font-size: 14px; }
+    .nav-num {
+        width: 28px; height: 28px;
+        font-family: inherit; font-size: 13px;
+        border: 1px solid #767676; background: #fff; cursor: pointer;
+    }
+    .nav-num:hover { border-color: #000; }
+    .nav-num.answered { background: #e5e5e5; border-color: #333; font-weight: 700; }
+    .nav-num.correct { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .nav-num.wrong { background: #d4002a; border-color: #d4002a; color: #fff; }
+
+    .btn-submit {
+        font-family: inherit; font-size: 14px; font-weight: 700;
+        background: #000; color: #fff; border: 1px solid #000;
+        padding: 8px 18px; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: #333; }
+    .btn-submit:disabled { background: #a0a0a0; border-color: #a0a0a0; cursor: not-allowed; }
+
+    /* ---------- HIGHLIGHT & NOTES ---------- */
+    mark.hl { background: #ffeb3b; color: inherit; cursor: pointer; padding: 0; }
+    mark.hl.has-note { background: #cfe3ff; border-bottom: 2px solid #0b57d0; }
+    mark.hl.note-end::after { content: "📝"; font-size: 11px; margin-left: 2px; }
+    .hl-menu, .note-pop {
+        position: fixed; display: none; z-index: 1000;
+        background: #fff; border: 1px solid #767676;
+        box-shadow: 0 3px 10px rgba(0,0,0,.2);
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .hl-menu button {
+        display: block; width: 100%; min-width: 120px; text-align: left;
+        padding: 8px 16px; border: none; background: #fff;
+        font: 14px Arial, Helvetica, sans-serif; cursor: pointer;
+    }
+    .hl-menu button:hover { background: #e8eef9; }
+    .hl-menu button + button { border-top: 1px solid #eee; }
+    .note-pop { padding: 10px; width: 270px; }
+    .note-pop .np-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+    .note-pop .np-quote { font-size: 12px; color: #555; font-style: italic; margin-bottom: 6px; max-height: 40px; overflow: hidden; }
+    .note-pop textarea {
+        width: 100%; height: 90px; resize: vertical; padding: 6px;
+        font: 14px Arial, Helvetica, sans-serif; border: 1px solid #767676;
+    }
+    .note-pop .np-actions { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+    .note-pop .np-actions button { font: 13px Arial; padding: 4px 12px; border: 1px solid #767676; background: #fff; cursor: pointer; }
+    .note-pop .np-actions .np-save { background: #000; color: #fff; border-color: #000; }
+    .part-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+
+    /* ---------- TỪ VỰNG ---------- */
+    :root { --b1-color: #c99700; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; }
+    .legend {
+        position: sticky; top: -24px; z-index: 5;
+        display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+        background: #fff; border-bottom: 1px solid #e0e0e0;
+        padding: 8px 0; margin: -8px 0 16px; font-size: 13px;
+    }
+    .legend .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .legend .dot span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .v { cursor: pointer; padding: 0 1px; }
+    .v.b1 { background: rgba(201, 151, 0, 0.10); border-bottom: 2px solid var(--b1-color); }
+    .v.b2 { background: rgba(44, 156, 110, 0.10); border-bottom: 2px solid var(--b2-color); }
+    .v.c1 { background: rgba(212, 92, 140, 0.10); border-bottom: 2px solid var(--c1-color); }
+    .v.c2 { background: rgba(155, 89, 182, 0.10); border-bottom: 2px solid var(--c2-color); }
+    .v:has(mark.hl) { background: transparent; }
+    .v mark.hl.has-note { background: #cfe3ff; }
+    .dynamic-tooltip {
+        position: fixed; z-index: 10000; pointer-events: none;
+        background: #222; color: #f5f5f5; padding: 10px 14px;
+        width: 300px; max-width: 85vw; font-size: 13px; line-height: 1.5;
+        box-shadow: 0 6px 18px rgba(0,0,0,.3); font-family: Arial, Helvetica, sans-serif;
+    }
+    .dynamic-tooltip b { color: #ffd54f; display: block; margin-bottom: 3px; font-size: 14px; }
+    .dynamic-tooltip i { color: #bbb; font-size: 12px; }
+    .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #b9e6c9; font-size: 12px; }
+    .dynamic-tooltip .context-note { margin-top: 6px; border-top: 1px solid #555; padding-top: 5px; color: #ffd54f; font-size: 12px; }
+    .vocab-title { font-size: 17px; margin: 28px 0 10px; }
+    .vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .vocab-table th { background: #f1f2ec; border: 1px solid #c8c8c8; padding: 8px; text-align: left; }
+    .vocab-table td { border: 1px solid #d8d8d8; padding: 7px 8px; vertical-align: top; }
+    .vocab-table tr:nth-child(even) td { background: #fafafa; }
+    .level-badge { display: inline-block; padding: 1px 6px; font-size: 11px; font-weight: 700; color: #fff; margin-left: 6px; }
+
+    @media (max-width: 900px) {
+        body { overflow: auto; height: auto; display: block; }
+        .dashboard { flex-direction: column; }
+        .reading-panel, .quiz-panel { width: 100%; padding: 20px; overflow: visible; }
+        .divider { flex: 0 0 8px; border: none; border-top: 1px solid #d0d0d0; border-bottom: 1px solid #d0d0d0; }
+        .topbar { height: auto; flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+        .navbar { position: sticky; bottom: 0; height: auto; padding: 8px 12px; flex-wrap: wrap; }
+        .candidate { font-size: 13px; }
+    }
+
+    /* ---------- RIÊNG BÀI NÀY ---------- */
+    .reading-panel p strong { font-weight: 700; }
+    .tfng-key { margin: 10px 0 0; border-collapse: collapse; }
+    .tfng-key td { padding: 2px 14px 2px 0; vertical-align: top; }
+    .tf-item { margin-bottom: 20px; }
+    .tf-item.active { background: #fbfbf6; }
+    .tf-stmt { font-size: 15px; line-height: 1.6; margin-bottom: 6px; }
+    .tf-stmt b { margin-right: 6px; }
+    .tf-options { display: flex; flex-direction: column; gap: 2px; padding-left: 22px; }
+    .tf-options label {
+        display: flex; align-items: center; gap: 8px;
+        font-size: 15px; cursor: pointer; padding: 3px 6px; width: fit-content;
+    }
+    .tf-options label:hover { background: #f1f2ec; }
+    .tf-options input { width: 16px; height: 16px; accent-color: #000; }
+    .tf-options label.is-correct { background: #e9f6ec; font-weight: 700; }
+    .tf-options label.is-wrong { background: #fdecee; text-decoration: line-through; }
+    .notes-box h4 { font-size: 15px; font-weight: 700; margin-top: 8px; }
+    .notes-box ul { list-style: none; padding-left: 4px; }
+    .notes-box li { display: block; padding-left: 16px; text-indent: -16px; }
+    .notes-box li::before { content: "•"; display: inline-block; width: 16px; text-indent: 0; }
+    .notes-box .gap { text-indent: 0; }
+    .exp-title { font-weight: 700; font-size: 16px; margin: 20px 0 6px; display: none; }
+    .exp-title.show { display: block; }
+    .reading-panel p.subtitle { text-align: center; font-style: italic; margin-bottom: 20px; }
+    .reading-panel p.footnote { font-size: 13px; color: #555; }
+    .toast {
+        position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%);
+        background: #222; color: #fff; padding: 8px 16px; font-size: 14px; z-index: 2000;
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="topbar-left">
+        <span class="logo">IELTS</span>
+        <span class="candidate"><a href="https://www.facebook.com/nvtielts/" target="_blank" rel="noopener">Nguyễn Văn Thắng</a></span>
+    </div>
+    <div class="topbar-right">
+        <span class="score" id="scoreDisplay">0 / 13</span>
+        <button class="btn-reset" id="resetQuizBtn">Làm lại</button>
+    </div>
+</header>
+
+<div class="part-bar">
+    <div><strong>Part 1</strong><br>Read the text and answer questions 1–13.</div>
+</div>
+
+<main class="dashboard">
+    <section class="reading-panel">
+        <h1>The Baobabs of Madagascar</h1>
+
+        <div class="legend">
+            <span class="dot"><span style="background: var(--b1-color);"></span>B1</span>
+            <span class="dot"><span style="background: var(--b2-color);"></span>B2</span>
+            <span class="dot"><span style="background: var(--c1-color);"></span>C1</span>
+            <span class="dot"><span style="background: var(--c2-color);"></span>C2</span>
+        </div>
+
+        <p class="subtitle">The <span class="v b1" data-word="ancient">ancient</span> <span class="v b1" data-word="baobab">baobabs</span> of Madagascar are some of the largest and most distinctive trees in the world, but they <span class="v b2" data-word="face">face</span> an uncertain future</p>
+        <p>The island of Madagascar in the Indian Ocean is the best place in the world to see baobabs. These <span class="v b2" data-word="spectacular">spectacular</span> trees, with their <span class="v b2" data-word="massive">massive</span> <span class="v b2" data-word="trunk">trunks</span> and <span class="v c1" data-word="distinctive">distinctive</span> horizontal root-like <span class="v b2" data-word="branch">branches</span>, can live over 800 years. Of the eight known <span class="v b2" data-word="species">species</span>, six are found only there, while a seventh has made its way across the Mozambique Channel from mainland Africa with a certain amount of human help. Some of the most visited and photographed baobabs in Madagascar are at the Avenue des Baobabs in the western province of Menabe, close to the town of Morondava. There, a dozen trees straddle a narrow sandy road, soaring 30 metres into the sky. Known as <em>renala</em> – ‘mother of the forest’ – in the local <strong>Malagasy</strong> language, these trees belong to the tallest baobab species in the world: <em>Adansonia grandidieri</em>, named after two great 19th-century French botanists, Michel Adanson and Alfred Grandidier.</p>
+        <p>Baobabs have <span class="v b2" data-word="religious">religious</span> and <span class="v c1" data-word="spiritual">spiritual</span> <span class="v b2" data-word="significance">significance</span> for many Malagasy <span class="v b2" data-word="tribe">tribes</span>, although the <span class="v b2" data-word="majority">majority</span> of the island's <span class="v b2" data-word="population">population</span> will probably never see one – they only grow along the western <span class="v c1" data-word="margin">margin</span> of the island and not in the more <span class="v c1" data-word="populous">populous</span> central highlands. However, as the national tree and the national <span class="v c1" data-word="emblem">emblem</span>, the trees are an <span class="v b2" data-word="ideal">ideal</span> symbol for increasing awareness not only of the <span class="v b2" data-word="endangered">endangered</span> forests, but also of the traditional beliefs of the people who live alongside them. But what does the future hold for the Malagasy baobabs?</p>
+        <p>The Avenue des Baobabs is something of a <span class="v c1" data-word="contradiction">contradiction</span>; the 'natural' <span class="v b2" data-word="scene">scene</span> that tourists visit is actually <span class="v c1" data-word="man-made">man-made</span>. While the trees themselves are natural enough, the surrounding landscape was created by humans. Back in the early 20th century, much of the Morondava <span class="v b2" data-word="plain">plain</span> was cleared for rice and <span class="v c1" data-word="sugar-cane">sugar-cane</span> fields. However, many baobabs were <span class="v b2" data-word="spare">spared</span> because they are <span class="v b2" data-word="valuable">valuable</span> as a food source and <span class="v c1" data-word="renewable">renewable</span> building material, or they simply <span class="v b2" data-word="survive">survived</span> the fires that were set to clear the dry deciduous forest around them. These days many stand alone in fields, a <span class="v c1" data-word="reminder">reminder</span> of where the forest once was. But now it seems that even the <span class="v c1" data-word="mighty">mighty</span> baobabs are falling down. 'Every year I see new trees that have fallen,' says Jim Bond, an ethnobotanist who has studied Madagascar's baobabs for more than a decade. The <span class="v b2" data-word="exact">exact</span> <span class="v b2" data-word="cause">cause</span> of the falling baobabs is <span class="v b2" data-word="uncertain">uncertain</span>, but some people think that the water used to <span class="v c1" data-word="irrigate">irrigate</span> the nearby fields is <span class="v b2" data-word="partly">partly</span> to <span class="v b2" data-word="blame">blame</span>. Baobabs are <span class="v c1" data-word="adapted to">adapted to</span> the <span class="v b2" data-word="annual">annual</span> wet season, but their roots can't <span class="v c1" data-word="cope with">cope with</span> <span class="v c1" data-word="constantly">constantly</span> <span class="v c1" data-word="waterlogged">waterlogged</span> soils. <span class="v b2" data-word="lone">Lone</span> trees <span class="v b2" data-word="separate">separated</span> from the surrounding forest are also <span class="v c1" data-word="susceptible to">susceptible to</span> <span class="v c1" data-word="cyclone">cyclones</span>, which reach speeds of over 200 kph in the area, and can easily <span class="v c1" data-word="uproot">uproot</span> even a 30-metre baobab.</p>
+        <p>Baobabs <span class="v b2" data-word="elsewhere">elsewhere</span> on the island are also facing <span class="v c1" data-word="a host of">a host of</span> threats, with three of the six native <span class="v b2" data-word="species">species</span> now listed as <span class="v b2" data-word="endangered">endangered</span> by the World Conservation Union. David Baum from the University of Wisconsin has spent years researching Malagasy baobabs. 'The main threat to their <span class="v b2" data-word="survival">survival</span> is <span class="v c1" data-word="land clearance">land clearance</span> for farming, which probably <span class="v c1" data-word="suppress">suppresses</span> <span class="v c1" data-word="regeneration">regeneration</span>,' he says. Burning is the usual method of clearing land, and while baobabs have some <span class="v c1" data-word="resistance to">resistance to</span> this, they will <span class="v b2" data-word="eventually">eventually</span> <span class="v c1" data-word="succumb">succumb</span> to repeated burning. Human <span class="v c1" data-word="disturbance">disturbance</span> in the forest, such as <span class="v b2" data-word="logging">logging</span>, is also a problem. This practice may be <span class="v b2" data-word="promote">promoting</span> the <span class="v b2" data-word="rapid">rapid</span> <span class="v b2" data-word="spread">spread</span> of shrubby undergrowth, which quickly fills in the bright forest gaps needed for baobab <span class="v c1" data-word="germination">germination</span>. Another problem the trees face is the <span class="v c1" data-word="dispersal">dispersal</span> of their seeds. Baum suggests that dispersal is being limited by the <span class="v b2" data-word="absence">absence</span> of two large, now <span class="v c1" data-word="extinct">extinct</span> animals – a gorilla-sized lemur and the three-metre-tall elephant bird. Passage through the digestive tract of these giant fruit-eating animals probably once played a vital role in the distribution of the renala baobabs in particular.</p>
+        <p>The Malagasy government is becoming increasingly <span class="v c1" data-word="concerned">concerned</span> as the baobab is key to the local tourism industry, and thus to the economy of the island as a whole. But visiting and photographing the <span class="v c1" data-word="solitary">solitary</span> trees in the <span class="v c1" data-word="dramatic">dramatic</span> open landscape at the Avenue des Baobabs isn't the only way to experience baobabs in Madagascar. Within a few hours' drive of Morondava, three species of baobab can be seen in largely <span class="v c1" data-word="intact">intact</span>, dry forest <span class="v b2" data-word="habitat">habitat</span>. Jim Bond has led <span class="v c1" data-word="expedition">expeditions</span> of Malagasy and foreign participants to the Mikea forest in the island's southwest, which is almost certainly one of the least studied and least damaged areas of baobab forest left in Madagascar. On his expeditions Bond works closely with local people to search for, and create maps of baobab <span class="v c1" data-word="distribution">distribution</span>. He also plans to <span class="v c1" data-word="compile">compile</span> an <span class="v c1" data-word="illustrated">illustrated</span> children's book of the many local <span class="v c1" data-word="folk-tales">folk-tales</span> about the tree, hoping that national and international versions will help to spread the word about how important baobabs are in Malagasy culture. But it's going to require some <span class="v c1" data-word="swift">swift</span> and <span class="v c1" data-word="coordinated">coordinated</span> action to ensure that the baobab becomes a symbol of <span class="v b2" data-word="conservation">conservation</span> success, rather than a symbol of humanity's mistakes.</p>
+        <p class="footnote">* Malagasy: of Madagascar</p>
+
+        <h2 class="vocab-title">Vocabulary</h2>
+        <table class="vocab-table" id="vocab-table">
+            <thead><tr><th>Word</th><th>IPA</th><th>Meaning</th><th>Synonym(s)</th></tr></thead>
+            <tbody id="vocab-table-body"></tbody>
+        </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="quiz-panel" id="quizPanel">
+        <div class="summary" id="summary"></div>
+        <div id="quiz-container"></div>
+    </section>
+</main>
+
+<footer class="navbar">
+    <div class="nav-part" id="navPart"><span>Part 1</span></div>
+    <button class="btn-submit" id="navSubmitBtn">Nộp bài</button>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="hl-menu" id="hlMenu"></div>
+<div class="note-pop" id="notePop">
+    <div class="np-title">Notes</div>
+    <div class="np-quote" id="npQuote"></div>
+    <textarea id="npText" placeholder="Ghi chú của bạn..."></textarea>
+    <div class="np-actions">
+        <button id="npDelete">Delete</button>
+        <button id="npCancel">Cancel</button>
+        <button class="np-save" id="npSave">Save</button>
+    </div>
+</div>
+
+<script>
+    // ---------- ĐÁP ÁN ----------
+    const CORRECT = {
+        q1: "FALSE", q2: "NOT GIVEN", q3: "FALSE", q4: "TRUE", q5: "TRUE", q6: "FALSE",
+        q7: ["water"], q8: ["cyclones"], q9: ["farming"], q10: ["logging"],
+        q11: ["animals"], q12: ["maps"], q13: ["book"]
+    };
+    const ANS_DISPLAY = {};
+
+    const tfStatements = {
+        1: "All of the baobab species found on Madagascar are unique to the island.",
+        2: "Adanson and Grandidier were the first foreign botanists to visit Madagascar.",
+        3: "The baobab can be found in most areas of Madagascar.",
+        4: "The landscape around the Avenue des Baobabs is the result of agricultural development.",
+        5: "The baobab provides useful products for the local people.",
+        6: "There is general agreement about the reasons for baobabs falling down."
+    };
+
+    // ---------- GIẢI THÍCH TIẾNG VIỆT ----------
+    const explanations = {
+        1: {
+            kw: "<b>All</b> of the baobab species found on Madagascar are <b>unique to the island</b>.",
+            loc: "Đoạn 1, câu 3",
+            quote: "Of the eight known species, <b>six are found only there</b>, while <b>a seventh has made its way across the Mozambique Channel from mainland Africa</b> with a certain amount of human help.",
+            vi: "Madagascar có 7 loài bao báp, nhưng chỉ 6 loài là chỉ có ở đảo này. Loài thứ bảy đến từ lục địa châu Phi, nên không phải loài riêng của đảo (\"unique to the island\"). Chữ \"All\" trong đề trái với bài. Đáp án: <b>FALSE</b>.",
+            tip: "Các từ tuyệt đối như \"all\", \"always\", \"never\" là dấu hiệu cần kiểm tra kỹ. Chỉ cần một ngoại lệ là câu sai."
+        },
+        2: {
+            kw: "Adanson and Grandidier were <b>the first foreign botanists to visit</b> Madagascar.",
+            loc: "Đoạn 1, câu cuối",
+            quote: "...<em>Adansonia grandidieri</em>, <b>named after two great 19th-century French botanists</b>, Michel Adanson and Alfred Grandidier.",
+            vi: "Bài chỉ nói loài cây này được đặt theo tên hai nhà thực vật học người Pháp thế kỷ 19. Bài không nói họ có phải là những người nước ngoài <b>đầu tiên</b> đến Madagascar hay không. Đáp án: <b>NOT GIVEN</b>.",
+            tip: "Bài thậm chí không nói họ đã từng đến Madagascar. Thông tin về \"the first\" hoàn toàn không có."
+        },
+        3: {
+            kw: "The baobab can be found in <b>most areas</b> of Madagascar.",
+            loc: "Đoạn 2, câu 1",
+            quote: "...the majority of the island's population will probably never see one – <b>they only grow along the western margin of the island</b> and not in the more populous central highlands.",
+            vi: "Cây bao báp <b>chỉ</b> mọc dọc rìa phía tây của đảo, không mọc ở vùng cao nguyên trung tâm đông dân. Đề nói có ở \"most areas\" (hầu hết các vùng), trái với bài. Đáp án: <b>FALSE</b>.",
+            tip: "Từ \"only\" giới hạn phạm vi rất hẹp, trái với \"most\"."
+        },
+        4: {
+            kw: "The landscape around the Avenue des Baobabs is the result of <b>agricultural development</b>.",
+            loc: "Đoạn 3, câu 2 và câu 3",
+            quote: "While the trees themselves are natural enough, <b>the surrounding landscape was created by humans</b>. Back in the early 20th century, much of the Morondava plain <b>was cleared for rice and sugar-cane fields</b>.",
+            vi: "\"landscape around\" = \"surrounding landscape\". \"agricultural development\" (phát triển nông nghiệp) ứng với việc phát quang đồng bằng để làm ruộng lúa và ruộng mía. Đáp án: <b>TRUE</b>.",
+            tip: "Câu mở đầu đoạn 3 nói khung cảnh \"natural\" mà du khách thấy thật ra là \"man-made\". Đó là gợi ý cho câu này."
+        },
+        5: {
+            kw: "The baobab provides <b>useful products</b> for the local people.",
+            loc: "Đoạn 3, câu 4",
+            quote: "However, many baobabs were spared because <b>they are valuable as a food source and renewable building material</b>...",
+            vi: "\"useful products\" (sản phẩm hữu ích) ứng với \"a food source\" (nguồn thức ăn) và \"renewable building material\" (vật liệu xây dựng tái tạo được). Vì có ích nên nhiều cây được giữ lại khi phá rừng. Đáp án: <b>TRUE</b>.",
+            tip: ""
+        },
+        6: {
+            kw: "There is <b>general agreement</b> about the reasons for baobabs falling down.",
+            loc: "Đoạn 3, câu 8",
+            quote: "<b>The exact cause of the falling baobabs is uncertain</b>, but <b>some people think</b> that the water used to irrigate the nearby fields is partly to blame.",
+            vi: "\"general agreement\" (sự đồng thuận chung) trái với \"the exact cause ... is uncertain\" (nguyên nhân chính xác chưa rõ) và \"some people think\" (chỉ một số người cho rằng). Đáp án: <b>FALSE</b>.",
+            tip: "\"some people think\" cho thấy đó chỉ là ý kiến của một số người, không phải quan điểm chung."
+        },
+        7: {
+            kw: "trees <b>may be falling down because of</b> ______ <b>from nearby fields</b>",
+            loc: "Đoạn 3, câu 8 và câu 9",
+            quote: "...some people think that <b>the water used to irrigate the nearby fields</b> is partly to blame. Baobabs are adapted to the annual wet season, but their roots can't cope with constantly waterlogged soils.",
+            vi: "\"may be falling down because of\" ứng với \"is partly to blame\" (là một phần nguyên nhân). \"from nearby fields\" ứng với \"used to irrigate the nearby fields\". Đáp án: <b>water</b> (nước tưới).",
+            tip: "Câu sau giải thích lý do: rễ cây bao báp không chịu được đất ngập nước liên tục."
+        },
+        8: {
+            kw: "<b>lone trees</b> are <b>at risk from</b> ______",
+            loc: "Đoạn 3, câu cuối",
+            quote: "<b>Lone trees</b> separated from the surrounding forest are also <b>susceptible to cyclones</b>, which reach speeds of over 200 kph in the area, and can easily uproot even a 30-metre baobab.",
+            vi: "\"at risk from\" = \"susceptible to\" (dễ bị ảnh hưởng bởi). Đáp án: <b>cyclones</b> (bão xoáy).",
+            tip: "Viết số nhiều \"cyclones\" như trong bài."
+        },
+        9: {
+            kw: "burning carried out to <b>create space for</b> ______ activity",
+            loc: "Đoạn 4, câu 3 và câu 4",
+            quote: "'The main threat to their survival is <b>land clearance for farming</b>, which probably suppresses regeneration,' he says. <b>Burning is the usual method of clearing land</b>...",
+            vi: "\"create space for\" ứng với \"clearance for\" (phát quang để). \"mainly by burning\" = \"Burning is the usual method\". Hoạt động cần đất là <b>farming</b> (trồng trọt).",
+            tip: "Không điền \"land\" vì \"land clearance\" đã có sẵn trong ghi chú."
+        },
+        10: {
+            kw: "<b>practice of</b> ______ makes seed germination difficult",
+            loc: "Đoạn 4, câu 6 và câu 7",
+            quote: "Human disturbance in the forest, such as <b>logging</b>, is also a problem. <b>This practice</b> may be promoting the rapid spread of shrubby undergrowth, which quickly <b>fills in the bright forest gaps needed for baobab germination</b>.",
+            vi: "\"practice of\" ứng với \"This practice\", chỉ việc khai thác gỗ. \"makes seed germination difficult\" ứng với việc cây bụi lấp kín các khoảng trống có ánh sáng mà hạt bao báp cần để nảy mầm. Đáp án: <b>logging</b> (khai thác gỗ).",
+            tip: "\"This practice\" ở câu sau chỉ ngược lại \"logging\" ở câu trước. Đây là kỹ năng nối từ thay thế."
+        },
+        11: {
+            kw: "<b>disappearance</b> of certain ______ which <b>dispersed</b> baobab seeds",
+            loc: "Đoạn 4, hai câu cuối",
+            quote: "Baum suggests that dispersal is being limited by <b>the absence of two large, now extinct animals</b> – a gorilla-sized lemur and the three-metre-tall elephant bird.",
+            vi: "\"disappearance\" ứng với \"absence\" và \"now extinct\" (nay đã tuyệt chủng). \"dispersed baobab seeds\" ứng với \"dispersal\" (sự phát tán hạt). Đáp án: <b>animals</b> (động vật).",
+            tip: "Không điền \"lemur\" hay \"bird\" vì có hai loài khác nhau. Từ chung bao gồm cả hai là \"animals\"."
+        },
+        12: {
+            kw: "<b>making</b> ______ of areas of <b>relatively undamaged</b> baobab forest",
+            loc: "Đoạn 5, câu 4 và câu 5",
+            quote: "...the Mikea forest ..., which is almost certainly one of <b>the least studied and least damaged areas of baobab forest</b> left in Madagascar. On his expeditions Bond works closely with local people to search for, and <b>create maps of baobab distribution</b>.",
+            vi: "\"relatively undamaged\" ứng với \"least damaged\" (ít bị tàn phá nhất). \"making\" = \"create\". Đáp án: <b>maps</b> (bản đồ).",
+            tip: "Viết số nhiều \"maps\" vì trước chỗ trống không có mạo từ \"a\"."
+        },
+        13: {
+            kw: "<b>producing a</b> ______ showing <b>importance of baobab in local culture</b>",
+            loc: "Đoạn 5, câu 6",
+            quote: "He also plans to <b>compile an illustrated children's book</b> of the many local folk-tales about the tree, hoping that ... will help to spread the word about <b>how important baobabs are in Malagasy culture</b>.",
+            vi: "\"producing\" ứng với \"compile\" (biên soạn). \"importance of baobab in local culture\" = \"how important baobabs are in Malagasy culture\". Thứ được biên soạn là một cuốn sách: <b>book</b>.",
+            tip: "Mạo từ \"a\" trước chỗ trống cần danh từ số ít: \"a book\". Không điền \"folk-tales\" vì đó là nội dung của cuốn sách."
+        }
+    };
+
+    // ---------- TRẠNG THÁI ----------
+    const emptyUser = () => { const u = {}; for (let n = 1; n <= 13; n++) u[`q${n}`] = ""; return u; };
+    let user = emptyUser();
+    let submitted = false;
+
+    const kindOf = n => n <= 6 ? 'tf' : 'gap';
+    const norm = s => (s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.;:!?'"’]/g, '').replace(/(\d),(\d)/g, '$1$2');
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    function isCorrect(n) {
+        if (kindOf(n) === 'tf') return user[`q${n}`] === CORRECT[`q${n}`];
+        return CORRECT[`q${n}`].includes(norm(user[`q${n}`]));
+    }
+    const isAnswered = n => !!norm(user[`q${n}`]);
+
+    function expHtml(n) {
+        const e = explanations[n];
+        const ok = isCorrect(n);
+        const raw = user[`q${n}`];
+        const yours = raw ? esc(raw) : "(bỏ trống)";
+        const key = CORRECT['q' + n];
+        const ans = ANS_DISPLAY[n] || (Array.isArray(key) ? key[0] : key);
+        return `
+            <div class="verdict">${ok ? '✓ Đúng' : '✗ Sai'} | Câu ${n}: Bạn trả lời: <u>${yours}</u> | Đáp án: <u>${ans}</u></div>
+            <p><b>🔑 Từ khóa:</b> ${e.kw}</p>
+            <p><b>📍 Vị trí:</b> ${e.loc}</p>
+            <div class="quote">${e.quote}</div>
+            <p><b>📖 Giải thích:</b> ${e.vi}</p>
+            ${e.tip ? `<div class="tip">💡 <b>Mẹo:</b> ${e.tip}</div>` : ''}`;
+    }
+
+    const gapInput = (n, w) => `<input type="text" class="gap" id="q-${n}" data-q="${n}" placeholder="${n}" autocomplete="off" spellcheck="false" value="${esc(user['q' + n])}" ${w ? `style="width:${w}px"` : ''} ${submitted ? 'disabled' : ''}>`;
+
+    function renderQuiz() {
+        const dis = submitted ? 'disabled' : '';
+        let html = `
+        <div class="q-block" id="block-tf">
+            <h2>Questions 1–6</h2>
+            <div class="q-instr">
+                <p>Do the following statements agree with the information given in the reading passage?</p>
+                <p>In boxes 1–6 on your answer sheet, write</p>
+                <table class="tfng-key">
+                    <tr><td><b>TRUE</b></td><td>if the statement agrees with the information</td></tr>
+                    <tr><td><b>FALSE</b></td><td>if the statement contradicts the information</td></tr>
+                    <tr><td><b>NOT GIVEN</b></td><td>if there is no information on this</td></tr>
+                </table>
+            </div>`;
+        for (let n = 1; n <= 6; n++) {
+            const sel = user[`q${n}`];
+            html += `
+            <div class="tf-item" id="q-${n}">
+                <div class="tf-stmt"><b>${n}</b>${tfStatements[n]}</div>
+                <div class="tf-options">
+                    ${["TRUE", "FALSE", "NOT GIVEN"].map(v => `
+                    <label data-val="${v}"><input type="radio" name="q${n}" value="${v}" ${sel === v ? 'checked' : ''} ${dis}> ${v}</label>`).join('')}
+                </div>
+                <div class="exp" id="exp-${n}"></div>
+            </div>`;
+        }
+        html += `</div>
+
+        <div class="q-block" id="block-gap">
+            <h2>Questions 7–13</h2>
+            <div class="q-instr">
+                <p>Complete the notes below.</p>
+                <p>Choose <b>ONE WORD ONLY</b> from the passage for each answer.</p>
+                <p>Write your answers in boxes 7–13 on your answer sheet.</p>
+            </div>
+            <div class="notes-box">
+                <h3>Baobabs under threat</h3>
+                <h4>Morondava area</h4>
+                <ul>
+                    <li>trees may be falling down because of ${gapInput(7)} from nearby fields</li>
+                    <li>lone trees are at risk from ${gapInput(8)}</li>
+                </ul>
+                <h4>Forest areas</h4>
+                <ul>
+                    <li>land clearance: mainly by burning carried out to create space for ${gapInput(9)} activity</li>
+                    <li>practice of ${gapInput(10)} makes seed germination difficult</li>
+                    <li>disappearance of certain ${gapInput(11)} which dispersed baobab seeds</li>
+                </ul>
+                <h4>Jim Bond’s efforts</h4>
+                <ul>
+                    <li>making ${gapInput(12)} of areas of relatively undamaged baobab forest</li>
+                    <li>producing a ${gapInput(13)} showing importance of baobab in local culture</li>
+                </ul>
+            </div>
+            <div class="exp-title" id="gapExpTitle">Giải thích chi tiết câu 7–13</div>
+            ${[7, 8, 9, 10, 11, 12, 13].map(n => `<div class="exp" id="exp-${n}"></div>`).join('')}
+        </div>`;
+        html += `<button class="btn-submit" id="submitQuizBtn" style="width:100%;padding:12px" ${dis}>Nộp bài và xem giải thích</button>`;
+
+        document.getElementById('quiz-container').innerHTML = html;
+
+        // Radio (1–6)
+        for (let n = 1; n <= 6; n++) {
+            document.querySelectorAll(`input[name="q${n}"]`).forEach(r => r.addEventListener('change', e => {
+                if (e.target.checked) user[`q${n}`] = e.target.value;
+                document.querySelectorAll('.tf-item').forEach(it => it.classList.toggle('active', it.id === `q-${n}`));
+                updateNav();
+            }));
+        }
+        // Ô điền từ (7–13)
+        document.querySelectorAll('.gap').forEach(inp => inp.addEventListener('input', e => {
+            user[`q${e.target.dataset.q}`] = e.target.value;
+            updateNav();
+        }));
+        document.getElementById('submitQuizBtn').addEventListener('click', evaluateQuiz);
+        updateNav();
+    }
+
+    function buildNav() {
+        const nav = document.getElementById('navPart');
+        let h = `<span>Part 1</span>`;
+        for (let n = 1; n <= 13; n++) h += `<button class="nav-num" id="nav-${n}" data-q="${n}">${n}</button>`;
+        nav.innerHTML = h;
+        nav.querySelectorAll('.nav-num').forEach(b => b.addEventListener('click', () => {
+            const n = +b.dataset.q;
+            const target = document.getElementById(`q-${n}`);
+            if (!target) return;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (kindOf(n) === 'gap' && !submitted) setTimeout(() => target.focus({ preventScroll: true }), 300);
+        }));
+    }
+
+    function updateNav() {
+        for (let n = 1; n <= 13; n++) {
+            const b = document.getElementById(`nav-${n}`);
+            b.className = 'nav-num';
+            if (submitted) b.classList.add(isCorrect(n) ? 'correct' : 'wrong');
+            else if (isAnswered(n)) b.classList.add('answered');
+        }
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        let blanks = 0;
+        for (let n = 1; n <= 13; n++) if (!isAnswered(n)) blanks++;
+        if (blanks > 0 && !confirm(`Bạn còn ${blanks} câu chưa trả lời. Vẫn nộp bài?`)) return;
+
+        submitted = true;
+        let score = 0;
+        for (let n = 1; n <= 13; n++) {
+            const ok = isCorrect(n);
+            if (ok) score++;
+            const box = document.getElementById(`exp-${n}`);
+            box.innerHTML = expHtml(n);
+            box.className = `exp show ${ok ? 'ok' : 'bad'}`;
+            if (kindOf(n) === 'tf') {
+                document.querySelectorAll(`#q-${n} label`).forEach(l => {
+                    if (l.dataset.val === CORRECT['q' + n]) l.classList.add('is-correct');
+                    else if (l.dataset.val === user['q' + n]) l.classList.add('is-wrong');
+                });
+            } else {
+                document.getElementById(`q-${n}`).classList.add(ok ? 'correct' : 'wrong');
+            }
+        }
+        document.getElementById('gapExpTitle').classList.add('show');
+        document.querySelectorAll('.tf-item.active').forEach(it => it.classList.remove('active'));
+
+        document.querySelectorAll('.quiz-panel input').forEach(el => el.disabled = true);
+        document.getElementById('submitQuizBtn').disabled = true;
+        document.getElementById('navSubmitBtn').disabled = true;
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        const summary = document.getElementById('summary');
+        summary.innerHTML = `<b>Kết quả: ${score}/13 câu đúng.</b>`;
+        summary.classList.add('show');
+        document.getElementById('quizPanel').scrollTo({ top: 0, behavior: 'smooth' });
+        updateNav();
+    }
+
+    function resetAll() {
+        clearAllHighlights();
+        submitted = false;
+        user = emptyUser();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+        document.getElementById('summary').classList.remove('show');
+        document.getElementById('navSubmitBtn').disabled = false;
+        renderQuiz();
+        document.getElementById('quizPanel').scrollTo({ top: 0 });
+    }
+
+    function toast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2000);
+    }
+
+    // ---------- HIGHLIGHT & NOTES (giống IELTS trên máy tính) ----------
+    const hl = { notes: {}, seq: 0 };
+    const hlMenu = document.getElementById('hlMenu');
+    const notePop = document.getElementById('notePop');
+    let pendingRange = null, activeId = null, noteId = null;
+
+    function hlRoot(node) {
+        const el = node && (node.nodeType === 1 ? node : node.parentElement);
+        if (!el || el.closest('input, textarea, button, .hl-menu, .note-pop, .navbar, .topbar')) return null;
+        return el.closest('.reading-panel, .quiz-panel');
+    }
+
+    function wrapRange(range, id) {
+        let root = range.commonAncestorContainer;
+        if (root.nodeType !== 1) root = root.parentNode;
+        const nodes = [];
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: n => (range.intersectsNode(n) && n.nodeValue.trim() &&
+                !n.parentElement.closest('input, textarea, button, script, style'))
+                ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+        });
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        if (root.nodeType === 3 && range.intersectsNode(root)) nodes.push(root);
+        let made = 0;
+        nodes.forEach(n => {
+            const start = n === range.startContainer ? range.startOffset : 0;
+            const end = n === range.endContainer ? range.endOffset : n.length;
+            if (start >= end) return;
+            if (end < n.length) n.splitText(end);
+            const target = start > 0 ? n.splitText(start) : n;
+            if (!target.nodeValue.trim()) return;
+            const m = document.createElement('mark');
+            m.className = 'hl';
+            m.dataset.id = id;
+            target.parentNode.insertBefore(m, target);
+            m.appendChild(target);
+            made++;
+        });
+        return made;
+    }
+
+    const marksOf = id => document.querySelectorAll(`mark.hl[data-id="${id}"]`);
+
+    function unwrap(id) {
+        marksOf(id).forEach(m => {
+            const p = m.parentNode;
+            while (m.firstChild) p.insertBefore(m.firstChild, m);
+            p.removeChild(m);
+            p.normalize();
+        });
+        delete hl.notes[id];
+    }
+
+    function clearAllHighlights() {
+        [...new Set([...document.querySelectorAll('mark.hl')].map(m => m.dataset.id))].forEach(unwrap);
+        hl.notes = {};
+    }
+
+    function refreshNote(id) {
+        const marks = marksOf(id);
+        const txt = hl.notes[id];
+        marks.forEach((m, k) => {
+            m.classList.toggle('has-note', !!txt);
+            m.classList.toggle('note-end', !!txt && k === marks.length - 1);
+            if (txt) m.title = txt; else m.removeAttribute('title');
+        });
+    }
+
+    function place(el, x, y) {
+        el.style.display = 'block';
+        const w = el.offsetWidth, h = el.offsetHeight;
+        el.style.left = Math.max(6, Math.min(x - w / 2, innerWidth - w - 6)) + 'px';
+        el.style.top = Math.max(6, Math.min(y + h > innerHeight - 6 ? y - h - 30 : y, innerHeight - h - 6)) + 'px';
+    }
+
+    function showMenu(x, y, mode) {
+        hlMenu.innerHTML = mode === 'new'
+            ? `<button data-a="hl">Highlight</button><button data-a="note">Notes</button>`
+            : `<button data-a="note">${hl.notes[activeId] ? 'Edit note' : 'Notes'}</button><button data-a="clear">Clear</button><button data-a="clearall">Clear all</button>`;
+        place(hlMenu, x, y);
+    }
+    const hideMenu = () => { hlMenu.style.display = 'none'; };
+    const hideNote = () => { notePop.style.display = 'none'; noteId = null; };
+
+    function openNote(id) {
+        noteId = id;
+        const marks = marksOf(id);
+        if (!marks.length) return;
+        const quote = [...marks].map(m => m.textContent).join(' ');
+        document.getElementById('npQuote').textContent = '"' + (quote.length > 90 ? quote.slice(0, 90) + '…' : quote) + '"';
+        document.getElementById('npText').value = hl.notes[id] || '';
+        const r = marks[marks.length - 1].getBoundingClientRect();
+        place(notePop, r.left + r.width / 2, r.bottom + 8);
+        document.getElementById('npText').focus();
+    }
+
+    function handlePointer(e) {
+        if (e.target.closest && e.target.closest('.hl-menu, .note-pop')) return false;
+        const sel = getSelection();
+        if (sel.rangeCount && !sel.isCollapsed) {
+            const range = sel.getRangeAt(0);
+            const r1 = hlRoot(range.startContainer), r2 = hlRoot(range.endContainer);
+            if (r1 && r1 === r2 && range.toString().trim()) {
+                pendingRange = range.cloneRange();
+                const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.bottom > 0 && r.top < innerHeight);
+                const rect = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
+                const x = e.clientX ?? rect.right, y = e.clientY != null ? Math.max(e.clientY, rect.bottom) : rect.bottom;
+                showMenu(x, Math.min(y, innerHeight - 10) + 8, 'new');
+                return true;
+            }
+        }
+        const mark = e.target.closest && e.target.closest('mark.hl');
+        if (mark) {
+            activeId = mark.dataset.id;
+            const x = e.clientX ?? mark.getBoundingClientRect().left;
+            const y = e.clientY ?? mark.getBoundingClientRect().bottom;
+            showMenu(x, y + 12, 'existing');
+            return true;
+        }
+        hideMenu();
+        return false;
+    }
+
+    document.addEventListener('mouseup', e => setTimeout(() => handlePointer(e), 0));
+    document.addEventListener('touchend', e => setTimeout(() => handlePointer({
+        target: e.target,
+        clientX: e.changedTouches[0]?.clientX,
+        clientY: e.changedTouches[0]?.clientY
+    }), 250));
+    document.addEventListener('contextmenu', e => {
+        const inMark = e.target.closest && e.target.closest('mark.hl');
+        const sel = getSelection();
+        if (inMark || (!sel.isCollapsed && hlRoot(sel.anchorNode))) e.preventDefault();
+    });
+    document.addEventListener('mousedown', e => {
+        if (!e.target.closest('.note-pop') && notePop.style.display === 'block') hideNote();
+    });
+
+    hlMenu.addEventListener('mousedown', e => e.preventDefault());
+    hlMenu.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'hl' || (a === 'note' && pendingRange && hlMenu.querySelector('[data-a="hl"]'))) {
+            const id = 'h' + (++hl.seq);
+            if (wrapRange(pendingRange, id)) {
+                getSelection().removeAllRanges();
+                if (a === 'note') { hideMenu(); openNote(id); return; }
+            }
+        } else if (a === 'note') {
+            hideMenu(); openNote(activeId); return;
+        } else if (a === 'clear') {
+            unwrap(activeId);
+        } else if (a === 'clearall') {
+            clearAllHighlights();
+        }
+        pendingRange = null;
+        hideMenu();
+    });
+
+    document.getElementById('npSave').addEventListener('click', () => {
+        const t = document.getElementById('npText').value.trim();
+        if (t) hl.notes[noteId] = t; else delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npDelete').addEventListener('click', () => {
+        delete hl.notes[noteId];
+        refreshNote(noteId);
+        hideNote();
+    });
+    document.getElementById('npCancel').addEventListener('click', hideNote);
+    document.querySelectorAll('.reading-panel, .quiz-panel').forEach(p => p.addEventListener('scroll', () => { hideMenu(); hideNote(); }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { hideMenu(); hideNote(); } });
+
+    // ---------- TỪ VỰNG ----------
+    const vocabulary = [
+        { w: "spectacular", lvl: "b2", en: "beautiful in a dramatic and eye-catching way", vn: "Ngoạn mục, ấn tượng", syn: "breathtaking, magnificent", ipa: "/spekˈtæk.jə.lər/" },
+        { w: "massive", lvl: "b2", en: "very large in size, quantity, or extent", vn: "To lớn, đồ sộ", syn: "huge, enormous", ipa: "/ˈmæs.ɪv/" },
+        { w: "trunk", lvl: "b2", en: "the main woody stem of a tree", vn: "Thân cây", syn: "stem, stalk", ipa: "/trʌŋk/" },
+        { w: "distinctive", lvl: "c1", en: "characteristic of one person or thing, and so serving to distinguish it", vn: "Đặc biệt, dễ nhận biết", syn: "characteristic, unique", ipa: "/dɪˈstɪŋk.tɪv/" },
+        { w: "branch", lvl: "b2", en: "a part of a tree which grows out from the trunk", vn: "Cành cây", syn: "bough, limb", ipa: "/brɑːntʃ/" },
+        { w: "species", lvl: "b2", en: "a group of living organisms consisting of similar individuals", vn: "Loài", syn: "kind, type", ipa: "/ˈspiː.ʃiːz/" },
+        { w: "religious", lvl: "b2", en: "relating to or believing in a religion", vn: "Thuộc tôn giáo", syn: "devout, spiritual", ipa: "/rɪˈlɪdʒ.əs/" },
+        { w: "spiritual", lvl: "c1", en: "relating to or affecting the human spirit or soul", vn: "Thuộc tâm linh", syn: "sacred, holy", ipa: "/ˈspɪr.ɪ.tʃu.əl/" },
+        { w: "significance", lvl: "b2", en: "the quality of being worthy of attention; importance", vn: "Tầm quan trọng, ý nghĩa", syn: "importance, meaning", ipa: "/sɪɡˈnɪf.ɪ.kəns/" },
+        { w: "tribe", lvl: "b2", en: "a social division in a traditional society", vn: "Bộ lạc, bộ tộc", syn: "clan, ethnic group", ipa: "/traɪb/" },
+        { w: "ancient", lvl: "b1", en: "belonging to the very distant past", vn: "Cổ xưa", syn: "old, antique", ipa: "/ˈeɪn.ʃənt/" },
+        { w: "baobab", lvl: "b1", en: "a short thick tree with a very large trunk", vn: "Cây bao báp", syn: "Adansonia", ipa: "/ˈbeɪ.ə.bæb/" },
+        { w: "face", lvl: "b2", en: "to deal with a difficult situation", vn: "Đối mặt", syn: "confront, encounter", ipa: "/feɪs/" },
+        { w: "majority", lvl: "b2", en: "the greater number", vn: "Phần lớn", syn: "most, bulk", ipa: "/məˈdʒɒr.ə.ti/" },
+        { w: "margin", lvl: "c1", en: "an edge or border", vn: "Rìa, mép", syn: "edge, border", ipa: "/ˈmɑː.dʒɪn/" },
+        { w: "populous", lvl: "c1", en: "having a large population", vn: "Đông dân", syn: "crowded, populated", ipa: "/ˈpɒp.jə.ləs/" },
+        { w: "emblem", lvl: "c1", en: "a symbol representing a nation or organization", vn: "Biểu tượng", syn: "symbol, representation", ipa: "/ˈem.bləm/" },
+        { w: "ideal", lvl: "b2", en: "perfectly suitable", vn: "Lý tưởng", syn: "perfect, optimal", ipa: "/aɪˈdɪəl/" },
+        { w: "endangered", lvl: "b2", en: "at risk of extinction", vn: "Có nguy cơ tuyệt chủng", syn: "threatened, vulnerable", ipa: "/ɪnˈdeɪn.dʒəd/" },
+        { w: "plain", lvl: "b2", en: "a large area of flat land", vn: "Đồng bằng", syn: "flatland, grassland", ipa: "/pleɪn/" },
+        { w: "sugar-cane", lvl: "c1", en: "a tall grass from which sugar is made", vn: "Cây mía", syn: "sugarcane", ipa: "/ˈʃʊɡ.ə.keɪn/" },
+        { w: "spare", lvl: "b2", en: "to save from harm or destruction", vn: "Tha mạng, để dành", syn: "save, preserve", ipa: "/speər/" },
+        { w: "renewable", lvl: "c1", en: "able to be renewed or replaced naturally", vn: "Có thể tái tạo", syn: "sustainable, replaceable", ipa: "/rɪˈnjuː.ə.bəl/" },
+        { w: "survive", lvl: "b2", en: "to continue to live despite hardship", vn: "Sống sót", syn: "endure, persist", ipa: "/səˈvaɪv/" },
+        { w: "reminder", lvl: "c1", en: "something that causes you to remember something", vn: "Vật nhắc nhở", syn: "memento, cue", ipa: "/rɪˈmaɪn.dər/" },
+        { w: "mighty", lvl: "c1", en: "very powerful or large", vn: "Hùng mạnh, to lớn", syn: "powerful, strong", ipa: "/ˈmaɪ.ti/" },
+        { w: "irrigate", lvl: "c1", en: "to supply water to land", vn: "Tưới tiêu", syn: "water, moisten", ipa: "/ˈɪr.ɪ.ɡeɪt/" },
+        { w: "partly", lvl: "b2", en: "to some extent", vn: "Một phần", syn: "partially, somewhat", ipa: "/ˈpɑːt.li/" },
+        { w: "blame", lvl: "b2", en: "to be responsible for a fault", vn: "Đổ lỗi, nguyên nhân", syn: "fault, responsibility", ipa: "/bleɪm/" },
+        { w: "adapted to", lvl: "c1", en: "become adjusted to new conditions", vn: "Thích nghi với", syn: "adjusted to, acclimatized", ipa: "/əˈdæp.tɪd tuː/" },
+        { w: "annual", lvl: "b2", en: "happening once every year", vn: "Hàng năm", syn: "yearly, per annum", ipa: "/ˈæn.ju.əl/" },
+        { w: "cope with", lvl: "c1", en: "to deal effectively with something", vn: "Đối phó với", syn: "handle, manage", ipa: "/kəʊp wɪð/" },
+        { w: "lone", lvl: "b2", en: "single, isolated", vn: "Đơn độc, lẻ loi", syn: "solitary, single", ipa: "/ləʊn/" },
+        { w: "separate", lvl: "b2", en: "to cause to move apart", vn: "Tách rời", syn: "divide, isolate", ipa: "/ˈsep.ər.ət/" },
+        { w: "susceptible to", lvl: "c1", en: "likely to be affected by", vn: "Dễ bị ảnh hưởng bởi", syn: "vulnerable to, prone to", ipa: "/səˈsep.tə.bəl tuː/" },
+        { w: "cyclone", lvl: "c1", en: "a violent tropical storm", vn: "Bão lốc xoáy", syn: "hurricane, typhoon", ipa: "/ˈsaɪ.kləʊn/" },
+        { w: "uproot", lvl: "c1", en: "to pull a plant out of the ground", vn: "Nhổ bật rễ", syn: "pull up, displace", ipa: "/ʌpˈruːt/" },
+        { w: "a host of", lvl: "c1", en: "a large number of", vn: "Một loạt, nhiều", syn: "many, a multitude of", ipa: "/ə həʊst ɒv/" },
+        { w: "suppress", lvl: "c1", en: "to prevent or inhibit", vn: "Đàn áp, ức chế", syn: "restrain, inhibit", ipa: "/səˈpres/" },
+        { w: "regeneration", lvl: "c1", en: "the process of growing back", vn: "Tái sinh", syn: "renewal, regrowth", ipa: "/rɪˌdʒen.əˈreɪ.ʃən/" },
+        { w: "resistance to", lvl: "c1", en: "the ability to withstand", vn: "Sự kháng cự với", syn: "defense against, immunity to", ipa: "/rɪˈzɪs.təns tuː/" },
+        { w: "eventually", lvl: "b2", en: "in the end, finally", vn: "Cuối cùng", syn: "finally, ultimately", ipa: "/ɪˈven.tʃu.ə.li/" },
+        { w: "succumb", lvl: "c1", en: "to die or suffer from an illness or attack", vn: "Chịu thua, khuất phục", syn: "yield, give in", ipa: "/səˈkʌm/" },
+        { w: "disturbance", lvl: "c1", en: "the interruption of a settled state", vn: "Sự xáo trộn", syn: "disruption, interference", ipa: "/dɪˈstɜː.bəns/" },
+        { w: "logging", lvl: "b2", en: "the activity of cutting down trees", vn: "Khai thác gỗ", syn: "deforestation, woodcutting", ipa: "/ˈlɒɡ.ɪŋ/" },
+        { w: "promote", lvl: "b2", en: "to encourage or support", vn: "Thúc đẩy", syn: "encourage, boost", ipa: "/prəˈməʊt/" },
+        { w: "rapid", lvl: "b2", en: "happening quickly", vn: "Nhanh chóng", syn: "fast, swift", ipa: "/ˈræp.ɪd/" },
+        { w: "spread", lvl: "b2", en: "to extend over a larger area", vn: "Lan rộng", syn: "expand, extend", ipa: "/spred/" },
+        { w: "germination", lvl: "c1", en: "the process of a seed beginning to grow", vn: "Sự nảy mầm", syn: "sprouting, budding", ipa: "/ˌdʒɜː.mɪˈneɪ.ʃən/" },
+        { w: "dispersal", lvl: "c1", en: "the action of distributing things over an area", vn: "Sự phân tán", syn: "scattering, distribution", ipa: "/dɪˈspɜː.səl/" },
+        { w: "absence", lvl: "b2", en: "the state of being away or not existing", vn: "Sự vắng mặt, thiếu", syn: "lack, nonappearance", ipa: "/ˈæb.səns/" },
+        { w: "extinct", lvl: "c1", en: "no longer in existence", vn: "Tuyệt chủng", syn: "died out, vanished", ipa: "/ɪkˈstɪŋkt/" },
+        { w: "solitary", lvl: "c1", en: "done or existing alone", vn: "Đơn độc", syn: "lone, isolated", ipa: "/ˈsɒl.ɪ.tər.i/" },
+        { w: "intact", lvl: "c1", en: "complete and not damaged", vn: "Nguyên vẹn", syn: "whole, undamaged", ipa: "/ɪnˈtækt/" },
+        { w: "expedition", lvl: "c1", en: "a journey for a particular purpose", vn: "Cuộc thám hiểm", syn: "journey, voyage", ipa: "/ˌek.spəˈdɪʃ.ən/" },
+        { w: "distribution", lvl: "c1", en: "the way something is shared or spread", vn: "Sự phân bố", syn: "allocation, spread", ipa: "/ˌdɪs.trɪˈbjuː.ʃən/" },
+        { w: "compile", lvl: "c1", en: "to collect information and arrange it", vn: "Biên soạn", syn: "gather, assemble", ipa: "/kəmˈpaɪl/" },
+        { w: "illustrated", lvl: "c1", en: "containing pictures", vn: "Có minh họa", syn: "pictured, decorated", ipa: "/ˈɪl.ə.streɪ.tɪd/" },
+        { w: "folk-tales", lvl: "c1", en: "traditional stories", vn: "Truyện dân gian", syn: "legends, myths", ipa: "/ˈfəʊk.teɪlz/" },
+        { w: "swift", lvl: "c1", en: "happening quickly", vn: "Nhanh chóng", syn: "quick, rapid", ipa: "/swɪft/" },
+        { w: "coordinated", lvl: "c1", en: "organized effectively", vn: "Phối hợp", syn: "organized, synchronized", ipa: "/kəʊˈɔː.dɪ.neɪ.tɪd/" },
+        { w: "conservation", lvl: "b2", en: "protection of the natural environment", vn: "Bảo tồn", syn: "preservation, protection", ipa: "/ˌkɒn.səˈveɪ.ʃən/" },
+        { w: "population", lvl: "b2", en: "all the inhabitants of a particular place", vn: "Dân số", syn: "inhabitants, residents", ipa: "/ˌpɒp.jəˈleɪ.ʃən/" },
+        { w: "contradiction", lvl: "c1", en: "a combination of statements or features that are opposed to one another", vn: "Sự mâu thuẫn", syn: "conflict, inconsistency", ipa: "/ˌkɒn.trəˈdɪk.ʃən/" },
+        { w: "scene", lvl: "b2", en: "the place where an incident occurs; a view", vn: "Khung cảnh, cảnh tượng", syn: "view, setting", ipa: "/siːn/" },
+        { w: "man-made", lvl: "c1", en: "created by humans rather than occurring naturally", vn: "Nhân tạo", syn: "artificial, synthetic", ipa: "/ˌmænˈmeɪd/" },
+        { w: "valuable", lvl: "b2", en: "worth a lot of money or very useful", vn: "Có giá trị", syn: "precious, useful", ipa: "/ˈvæl.jə.bəl/" },
+        { w: "exact", lvl: "b2", en: "precise and accurate", vn: "Chính xác", syn: "precise, accurate", ipa: "/ɪɡˈzækt/" },
+        { w: "cause", lvl: "b2", en: "a person or thing that gives rise to an action", vn: "Nguyên nhân", syn: "reason, source", ipa: "/kɔːz/" },
+        { w: "uncertain", lvl: "b2", en: "not known or established with certainty", vn: "Không chắc chắn", syn: "unsure, doubtful", ipa: "/ʌnˈsɜː.tən/" },
+        { w: "constantly", lvl: "c1", en: "continuously over a period of time", vn: "Liên tục", syn: "continuously, persistently", ipa: "/ˈkɒn.stənt.li/" },
+        { w: "waterlogged", lvl: "c1", en: "saturated with water", vn: "Ngập nước, úng", syn: "saturated, soaked", ipa: "/ˈwɔː.tə.lɒɡd/" },
+        { w: "elsewhere", lvl: "b2", en: "in, at, or to some other place", vn: "Nơi khác", syn: "somewhere else, in another place", ipa: "/ˌelsˈweər/" },
+        { w: "survival", lvl: "b2", en: "the state or fact of continuing to live", vn: "Sự sống còn", syn: "existence, endurance", ipa: "/səˈvaɪ.vəl/" },
+        { w: "land clearance", lvl: "c1", en: "the removal of trees and vegetation from an area", vn: "Giải phóng mặt bằng", syn: "deforestation, clearing", ipa: "/lænd ˈklɪə.rəns/" },
+        { w: "concerned", lvl: "c1", en: "worried or anxious", vn: "Lo lắng, quan tâm", syn: "worried, anxious", ipa: "/kənˈsɜːnd/" },
+        { w: "dramatic", lvl: "c1", en: "sudden and striking", vn: "Ấn tượng, kịch tính", syn: "striking, spectacular", ipa: "/drəˈmæt.ɪk/" },
+        { w: "habitat", lvl: "b2", en: "the natural home or environment of an animal or plant", vn: "Môi trường sống", syn: "environment, home", ipa: "/ˈhæb.ɪ.tæt/" }
+    ];
+
+    const tbodyVocab = document.getElementById("vocab-table-body");
+    tbodyVocab.innerHTML = vocabulary.map(item =>
+        `<tr><td><b style="color:var(--${item.lvl}-color)">${item.w}</b><span class="level-badge" style="background:var(--${item.lvl}-color)">${item.lvl.toUpperCase()}</span></td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td></tr>`
+    ).join('');
+
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const e = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        return e
+            ? `<b>${e.w} (${e.lvl.toUpperCase()})</b><i>${e.ipa}</i><br>🇬🇧 ${e.en}<br>🇻🇳 ${e.vn}<div class="synonym">🔁 Synonyms: ${e.syn}</div>${e.context ? `<div class="context-note">📌 Example: ${e.context}</div>` : ''}`
+            : `<b>${wordKey}</b>Meaning: (not found)`;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget, word = target.dataset.word;
+        if (!word || hlMenu.style.display === 'block') return;
+        clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = getTooltipContent(word);
+        document.body.appendChild(div);
+        const r = target.getBoundingClientRect(), t = div.getBoundingClientRect();
+        let top = r.top - t.height - 10, left = r.left + r.width / 2 - t.width / 2;
+        if (top < 10) top = r.bottom + 10;
+        left = Math.max(10, Math.min(left, innerWidth - t.width - 10));
+        div.style.top = top + 'px'; div.style.left = left + 'px';
+        activeTooltip = div;
+    }
+    function hideTooltip() {
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if (activeTooltip) { activeTooltip.remove(); activeTooltip = null; } }, 120);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        el.addEventListener('click', () => {
+            if (!getSelection().isCollapsed || !('speechSynthesis' in window)) return;
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(el.dataset.word);
+            u.lang = 'en-GB';
+            speechSynthesis.speak(u);
+        });
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    document.getElementById('navSubmitBtn').addEventListener('click', evaluateQuiz);
+    buildNav();
+    renderQuiz();
+</script>
+</body>
+</html>
